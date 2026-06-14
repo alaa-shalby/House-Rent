@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Rent Predictor - USD</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #121212; color: #e0e0e0; display: flex; justify-content: center; padding: 20px; }
+        .card { background: #1e1e1e; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 500px; border: 1px solid #333; }
+        h2 { text-align: center; color: #bb86fc; margin-bottom: 25px; }
+        .row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .form-group { flex: 1; display: flex; flex-direction: column; }
+        label { font-size: 13px; margin-bottom: 8px; color: #b0b0b0; }
+        input, select { padding: 12px; background: #2c2c2c; border: 1px solid #444; border-radius: 8px; color: white; font-size: 14px; }
+        input:focus, select:focus { border-color: #bb86fc; outline: none; }
+        button { width: 100%; padding: 15px; background: #bb86fc; color: #000; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        button:hover { background: #9965f4; transform: translateY(-2px); }
+        .result { margin-top: 25px; padding: 20px; background: rgba(187, 134, 252, 0.1); border: 1px solid #bb86fc; color: #bb86fc; border-radius: 8px; text-align: center; font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Property Rent Predictor</h2>
+        <form action="/predict" method="post">
+            <div class="row">
+                <div class="form-group">
+                    <label>BHK</label>
+                    <input type="number" name="BHK" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label>Bathrooms</label>
+                    <input type="number" name="Bathroom" value="2" required>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Size (Sq Ft)</label>
+                <input type="number" name="Size" value="1200" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Floor Level</label>
+                <input type="text" name="Floor" placeholder="e.g., 2, Ground, 5" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Area Locality</label>
+                <input type="text" name="Area_Locality" placeholder="Enter Locality" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>City</label>
+                    <select name="City">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Area Type</label>
+                    <select name="Area_Type">
+                        <option value="Super Area">Super Area</option>
+                        <option value="Carpet Area">Carpet Area</option>
+                        <option value="Built Area">Built Area</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Furnishing</label>
+                    <select name="Furnishing_Status">
+                        <option value="Semi-Furnished">Semi-Furnished</option>
+                        <option value="Unfurnished">Unfurnished</option>
+                        <option value="Furnished">Furnished</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Tenant</label>
+                    <select name="Tenant_Preferred">
+                        <option value="Bachelors/Family">Bachelors/Family</option>
+                        <option value="Bachelors">Bachelors</option>
+                        <option value="Family">Family</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Get Price Estimate</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
